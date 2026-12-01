@@ -5,6 +5,10 @@ An outliner-based daily blogging platform. Content is OPML in a git repo; the ed
 - [File format](docs/format.md)
 - [Starter blog repo](https://github.com/alexjj/porridge-blog-template) (a copy of [`template/`](template/), kept in sync by `.github/workflows/sync-template.yml`)
 
+## How it works
+
+![How Porridge works: the editor runs in your browser and saves OPML files to your GitHub repository through the GitHub API, with your own token. Publish runs the Porridge GitHub Action, which builds the site and its search index and deploys it to GitHub Pages for readers. There is no server.](docs/architecture.svg)
+
 ## Using the editor
 
 The editor is a static web app. Visit it [here](https://porridge.alexjj.com/), the code is this repo - you could host it yourself if you want. Point it to your github repo that contains your blog's data, the app pushes updates to your repo. Authorisation is done via Github Tokens saved only in your local browser.

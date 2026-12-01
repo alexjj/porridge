@@ -44,7 +44,7 @@ dist/porridge.mjs committed build of the CLI (the Action runs this file)
 template/         starter blog for new users (also the editor's first-visit content)
 fixtures/         sample-blog (exercises every rule in format.md), errors/, and
                   expected/ (golden output of building sample-blog)
-docs/             PLAN.md, format.md
+docs/             PLAN.md, format.md, architecture.svg (the diagram in the README)
 ```
 
 ## Commands

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>How Porridge works</title>
+  <desc>The Porridge editor runs in your browser and saves OPML files to your GitHub repository through the GitHub API. Publishing runs the Porridge GitHub Action, which builds the site and search index and deploys it to GitHub Pages for readers. There is no server.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a4b1f"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9b958a"/>
+    </marker>
+    <style>
+      .zone { fill: #f3efe6; stroke: #e6e1d6; stroke-width: 1.5; }
+      .zone-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; fill: #7a756c; }
+      .card { fill: #ffffff; stroke: #ddd6c8; stroke-width: 1.5; }
+      .card-accent { fill: #ffffff; stroke: #8a4b1f; stroke-width: 2; }
+      .title { font-size: 18px; font-weight: 700; fill: #24221e; }
+      .sub { font-size: 13px; fill: #7a756c; }
+      .body { font-size: 14px; fill: #24221e; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #24221e; }
+      .note { font-size: 13px; fill: #7a756c; }
+      .flow { stroke: #8a4b1f; stroke-width: 2; fill: none; }
+      .flow-label { font-size: 13px; font-weight: 600; fill: #8a4b1f; }
+      .link { stroke: #9b958a; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+      .chip { fill: #ffffff; stroke: #ddd6c8; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#fbfaf6"/>
+
+  <!-- Heading -->
+  <text x="40" y="52" font-size="26" font-weight="800" fill="#24221e">🥣 How Porridge works</text>
+  <text x="40" y="78" class="note" font-size="15">An outliner for a daily blog. No server: your browser, a GitHub repository, and GitHub Pages.</text>
+
+  <!-- ===================== Your browser ===================== -->
+  <rect class="zone" x="40" y="104" width="300" height="456" rx="14"/>
+  <text class="zone-label" x="60" y="130">YOUR BROWSER</text>
+
+  <rect class="card-accent" x="60" y="146" width="260" height="394" rx="10"/>
+  <text class="title" x="80" y="178">Porridge editor</text>
+  <text class="sub" x="80" y="198">A static web app (Svelte)</text>
+
+  <g class="body">
+    <text x="80" y="234">• Write in an outline:</text>
+    <text x="94" y="253">years › months › days › posts</text>
+    <text x="80" y="281">• Pages, photos, videos,</text>
+    <text x="94" y="300">quotes, links</text>
+    <text x="80" y="328">• Live preview, drawn by the</text>
+    <text x="94" y="347">same renderer as the site</text>
+    <text x="80" y="375">• Work is kept in the browser</text>
+    <text x="94" y="394">(IndexedDB) until you Save</text>
+    <text x="80" y="422">• Import a micro.blog archive</text>
+    <text x="94" y="441">or OPML files</text>
+  </g>
+  <line x1="80" y1="466" x2="300" y2="466" stroke="#e6e1d6"/>
+  <text class="note" x="80" y="490">Photos are resized to WebP</text>
+  <text class="note" x="80" y="508">before they leave your device.</text>
+
+  <!-- ===================== GitHub ===================== -->
+  <rect class="zone" x="520" y="104" width="360" height="456" rx="14"/>
+  <text class="zone-label" x="540" y="130">GITHUB</text>
+
+  <!-- Repo -->
+  <rect class="card" x="540" y="146" width="320" height="168" rx="10"/>
+  <text class="title" x="560" y="178">Your blog repository</text>
+  <text class="sub" x="560" y="198">Plain OPML files, in git history</text>
+  <text class="mono" x="560" y="228">blog.opml</text>
+  <text class="note" x="670" y="228">settings, one include a year</text>
+  <text class="mono" x="560" y="252">blog/2026.opml</text>
+  <text class="note" x="690" y="252">months › days › posts</text>
+  <text class="mono" x="560" y="276">pages/*.opml</text>
+  <text class="note" x="670" y="276">About, Now…</text>
+  <text class="mono" x="560" y="300">images/</text>
+  <text class="note" x="670" y="300">photos and videos</text>
+
+  <!-- Actions -->
+  <rect class="card" x="540" y="350" width="320" height="86" rx="10"/>
+  <text class="title" x="560" y="380">GitHub Actions</text>
+  <text class="body" x="560" y="404">Porridge builder: OPML → HTML + RSS</text>
+  <text class="body" x="560" y="424">Pagefind: the search index</text>
+
+  <!-- Pages -->
+  <rect class="card-accent" x="540" y="470" width="320" height="70" rx="10"/>
+  <text class="title" x="560" y="500">GitHub Pages</text>
+  <text class="body" x="560" y="522">Your site: days, archive, feed, search</text>
+
+  <!-- Repo → Actions → Pages -->
+  <path class="flow" d="M700 314 V346" marker-end="url(#arrow)"/>
+  <text class="flow-label" x="710" y="336">on Publish</text>
+  <path class="flow" d="M700 436 V466" marker-end="url(#arrow)"/>
+  <text class="flow-label" x="710" y="457">deploy</text>
+
+  <!-- ===================== Editor ⇄ GitHub ===================== -->
+  <path class="flow" d="M320 214 H536" marker-end="url(#arrow)"/>
+  <text class="flow-label" x="336" y="206">Save</text>
+  <text class="note" x="376" y="206">commit, no build</text>
+
+  <path class="flow" d="M320 262 H536" marker-end="url(#arrow)"/>
+  <text class="flow-label" x="336" y="254">Publish</text>
+  <text class="note" x="392" y="254">commit + build</text>
+
+  <path class="flow" d="M536 304 H324" marker-end="url(#arrow)"/>
+  <text class="flow-label" x="336" y="296">Load</text>
+  <text class="note" x="374" y="296">and check for changes</text>
+
+  <text class="note" x="336" y="340">GitHub API, straight from</text>
+  <text class="note" x="336" y="358">the browser, with your own</text>
+  <text class="note" x="336" y="376">fine-grained token</text>
+
+  <!-- ===================== Readers ===================== -->
+  <rect class="zone" x="940" y="418" width="220" height="142" rx="14"/>
+  <text class="zone-label" x="960" y="444">READERS</text>
+  <rect class="card" x="960" y="456" width="180" height="88" rx="10"/>
+  <text class="body" x="978" y="486">Browsers</text>
+  <text class="body" x="978" y="508">Feed readers</text>
+  <text class="body" x="978" y="530">Search</text>
+
+  <path class="flow" d="M860 505 H956" marker-end="url(#arrow)"/>
+  <text class="flow-label" x="866" y="497">your site</text>
+
+  <!-- ===================== The Porridge code ===================== -->
+  <rect class="zone" x="40" y="604" width="1120" height="124" rx="14"/>
+  <text class="zone-label" x="60" y="630">THE PORRIDGE CODE · GITHUB.COM/ALEXJJ/PORRIDGE · OPEN SOURCE</text>
+
+  <rect class="chip" x="60" y="646" width="320" height="64" rx="8"/>
+  <text class="body" x="76" y="672" font-weight="700">Editor app</text>
+  <text class="note" x="76" y="692">served from porridge.alexjj.com</text>
+
+  <rect class="chip" x="400" y="646" width="370" height="64" rx="8"/>
+  <text class="body" x="416" y="672" font-weight="700">Shared core</text>
+  <text class="note" x="416" y="692">OPML · Markdown · renderer, so preview = site</text>
+
+  <rect class="chip" x="790" y="646" width="350" height="64" rx="8"/>
+  <text class="body" x="806" y="672" font-weight="700">Builder + GitHub Action</text>
+  <text class="note" x="806" y="692">every blog runs alexjj/porridge@main</text>
+
+  <!-- Code → where it runs -->
+  <path class="link" d="M190 646 V544" marker-end="url(#arrow-muted)"/>
+  <path class="link" d="M965 646 V590 H905 V393 H864" marker-end="url(#arrow-muted)"/>
+</svg>
